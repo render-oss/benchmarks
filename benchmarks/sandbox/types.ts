@@ -1,3 +1,7 @@
+import type { SandboxInterface } from 'computesdk';
+
+export type TtiSandbox = Pick<SandboxInterface, 'sandboxId' | 'runCommand' | 'destroy'>;
+
 export interface ProviderConfig {
   /** Included only in private daily benchmark runs. */
   dailyOnly?: boolean;

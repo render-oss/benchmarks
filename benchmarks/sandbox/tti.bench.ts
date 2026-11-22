@@ -27,11 +27,11 @@ import { formatError } from '../src/util/error.js';
 import { sandboxId } from '../src/util/sandbox-id.js';
 import { providers as allProviders } from './providers.js';
 import { selectProviders } from '../scripts/provider-selection.js';
-import type { ProviderConfig } from './types.js';
+import { renderTtiProvider } from './render-tti.js';
+import type { ProviderConfig, TtiSandbox } from './types.js';
 import { writeSandboxLegacyResults } from './legacy-results.js';
-import type { SandboxInterface } from 'computesdk';
 
-const providers = selectProviders(allProviders);
+const providers = selectProviders<ProviderConfig>([...allProviders, renderTtiProvider]);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -68,9 +68,6 @@ export const config = defineBenchmarkConfig({
       mode: 'concurrent',
     }),
 });
-
-/** The slice of a provider's sandbox this workload actually touches. */
-interface TtiSandbox extends SandboxInterface {}
 
 export const task = defineTask<ProviderConfig>(async (ctx) => {
   const { participant, step, measure, log } = ctx;
