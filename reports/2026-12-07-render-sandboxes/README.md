@@ -6,7 +6,7 @@ The December smoke suite exercised 23 ComputeSDK sandbox benchmark definitions a
 
 ## Time to first command
 
-Time to interactive (TTI) runs from the start of sandbox creation through a successful `node -v`. The adapter sends the command as soon as create returns and waits for the exit event. Teardown follows the timing window. The image and runtime snapshot both used Node 26. The runs used separate bursts for each startup path. [Benchmark definition](../../benchmarks/sandbox/tti.bench.ts) · [Render adapter](../../benchmarks/sandbox/render-tti.ts) · [Per-start timings](startup-samples.csv)
+Time to interactive (TTI) runs from the start of sandbox creation through a successful `node -v`. The adapter sends the command as soon as create returns and waits for the exit event. Teardown follows the timing window. The p95 and p99 below follow the repository’s legacy summary, which trims the fastest and slowest 5% before calculating percentiles. The slowest time and count over the threshold use every start. The image and runtime snapshot both used Node 26. The runs used separate bursts for each startup path. [Benchmark definition](../../benchmarks/sandbox/tti.bench.ts) · [Render adapter](../../benchmarks/sandbox/render-tti.ts) · [Per-start timings](startup-samples.csv)
 
 | December 7 burst · 100 starts each | Median | p95 | p99 | Slowest | Starts ≥20 s |
 |---|---:|---:|---:|---:|---:|
