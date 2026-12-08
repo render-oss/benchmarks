@@ -19,14 +19,17 @@ For the 16 slow snapshot starts, create returned in 0.62–0.71 s and the first 
 
 ### November comparison at matching concurrency
 
-Both dates also have a three-sandbox burst per source using the direct-exec adapter. At that load, image median TTI increased by 0.48 s and runtime-snapshot median TTI increased by 0.41 s. One December snapshot start took 28.68 s. Three samples per path give little information about how often that delay occurs.
+Each row summarizes three concurrent starts per source using the direct-exec adapter. On the December 7 repeat, the median image start took 409 ms longer than on November 22 (+50%), and the median runtime snapshot restore took 194 ms longer (+29%). All six repeat starts succeeded and cleanup left zero active sandboxes from the run. The first December smoke burst included a 28.68 s snapshot start. Three samples per path give little information about how often that delay occurs.
 
-| Source | Nov 22 median | Nov 22 range | Dec 7 median | Dec 7 range |
+| Run | Image median | Image range | Runtime snapshot median | Runtime snapshot range |
 |---|---:|---:|---:|---:|
-| Image | 0.820 s | 0.803–0.909 s | 1.304 s | 1.289–1.381 s |
-| Runtime snapshot | 0.672 s | 0.670–0.699 s | 1.085 s | 1.083–28.683 s |
+| Nov 22 | 0.820 s | 0.803–0.909 s | 0.672 s | 0.670–0.699 s |
+| Dec 7, first smoke burst | 1.304 s | 1.289–1.381 s | 1.085 s | 1.083–28.683 s |
+| Dec 7, repeat (`smoke-repeat` in CSV) | 1.229 s | 1.146–1.313 s | 0.866 s | 0.836–0.878 s |
 
-The November adapter experiment also compared an explicit readiness poll with direct exec in four paired trials per source. Direct exec reduced median TTI from 968 to 771 ms for the image and from 1,019 to 600 ms for the runtime snapshot. December used direct exec throughout. Only the December 100-concurrent bursts used the upgraded Render SDK 1.14.0.
+From November to the December repeat, median create-call latency fell from 218 to 196 ms for image starts and from 231 to 186 ms for snapshot restores. Median first-command latency rose from 598 to 1,029 ms for images and from 445 to 680 ms for snapshots. The repeat used the Render-only harness at commit `7dcc6e29`. [Per-start timings](startup-samples.csv)
+
+The November adapter experiment also compared an explicit readiness poll with direct exec in four paired trials per source. Direct exec reduced median TTI from 968 to 771 ms for the image and from 1,019 to 600 ms for the runtime snapshot. December used direct exec throughout. The December three-concurrent repeat and the 100-concurrent bursts used Render SDK 1.14.0.
 
 ## Snapshot creation and restore
 

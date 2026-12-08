@@ -411,3 +411,9 @@ date_pacific,run,source,concurrency,task_index,status,tti_ms,create_ms,first_com
 2026-12-07,burst-2,runtime,100,97,success,1508.138,471,1037
 2026-12-07,burst-2,runtime,100,98,success,1348.125,424,924
 2026-12-07,burst-2,runtime,100,99,success,1468.961,390,1079
+2026-12-07,smoke-repeat,image,3,0,success,1229.177,200,1029
+2026-12-07,smoke-repeat,image,3,1,success,1312.699,194,1119
+2026-12-07,smoke-repeat,image,3,2,success,1146.032,196,950
+2026-12-07,smoke-repeat,runtime,3,0,success,877.906,180,698
+2026-12-07,smoke-repeat,runtime,3,1,success,836.392,193,643
+2026-12-07,smoke-repeat,runtime,3,2,success,866.472,186,680
