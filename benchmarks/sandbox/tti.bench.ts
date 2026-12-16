@@ -21,10 +21,11 @@
 import '../src/env.js';
 import { selectProviders } from '../scripts/provider-selection.js';
 import { providers } from './providers.js';
-import { renderTtiProvider } from './render-tti.js';
+import { renderTtiProviders } from './render-tti.js';
 import { createTtiConfig } from './tti-workload.js';
 import type { ProviderConfig } from './types.js';
 
-export { beforeExit, task } from './tti-workload.js';
+export { beforeExit } from './render-tti.js';
+export { task } from './tti-workload.js';
 
-export const config = createTtiConfig(selectProviders<ProviderConfig>([...providers, renderTtiProvider]));
+export const config = createTtiConfig(selectProviders<ProviderConfig>([...providers, ...renderTtiProviders]));
