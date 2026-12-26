@@ -78,6 +78,13 @@ export const PROVIDER_SIZE_OPTIONS: Record<string, Partial<Record<MarketSize, Re
   // unsupported; md/lg/xl map to medium/large/xlarge. It also offers 2xl
   // (16/32) and 3xl (32/64), which have no market tier.
   instabox: { small: null, medium: { sizeClass: 'md' }, large: { sizeClass: 'lg' }, xlarge: { sizeClass: 'xl' } },
+  // Render plans map 1-to-1 to the four market tiers (1c-2g, 2c-4g, 4c-8g, 8c-16g).
+  render: {
+    small: { plan: '1c-2g' },
+    medium: { plan: '2c-4g' },
+    large: { plan: '4c-8g' },
+    xlarge: { plan: '8c-16g' },
+  },
   // isorun sizes to named tiers (micro 1/256, nano 1/1024, small 2/4096,
   // medium 4/8192, large 8/16384): market medium/large/xlarge map onto
   // small/medium/large, but there is no 1 vCPU / 2048 MiB tier — market

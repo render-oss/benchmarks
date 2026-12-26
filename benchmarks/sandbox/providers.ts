@@ -43,6 +43,7 @@ import { platinum } from '@computesdk/platinum';
 import { promigence } from '@computesdk/promigence';
 // import { quilt } from '@computesdk/quilt';
 import { railway } from '@computesdk/railway';
+import { render } from '@computesdk/render';
 import { runCloud } from '@computesdk/run-cloud';
 import { sandbox0 } from '@computesdk/sandbox0';
 import { sail } from '@computesdk/sail';
@@ -374,6 +375,15 @@ export const providers: ProviderConfig[] = [
     name: 'railway',
     requiredEnvVars: ['RAILWAY_API_TOKEN', 'RAILWAY_ENVIRONMENT_ID'],
     createCompute: () => railway({ token: process.env.RAILWAY_API_TOKEN!, environmentId: process.env.RAILWAY_ENVIRONMENT_ID! }),
+  },
+  {
+    name: 'render',
+    requiredEnvVars: ['RENDER_API_KEY', 'RENDER_WORKSPACE_ID'],
+    createCompute: () => render({
+      apiKey: process.env.RENDER_API_KEY!,
+      workspaceId: process.env.RENDER_WORKSPACE_ID!,
+      ...(process.env.RENDER_SANDBOX_GROUP_ID ? { sandboxGroupId: process.env.RENDER_SANDBOX_GROUP_ID } : {}),
+    }),
   },
   {
     name: 'run-cloud',

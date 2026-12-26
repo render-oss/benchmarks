@@ -113,6 +113,7 @@ jobs:
           - novita
           # - opencomputer  # parked — re-activate with the sandbox registry
           - railway
+          - render
           - run-cloud
           - sandbox0
           - sail

@@ -262,6 +262,8 @@ const DAX_RESOURCE_OPTIONS: Record<string, Record<string, any>> = {
   // Railway sizes via `resources` on create(); matches the 8 vCPU / 16 GiB
   // DAX shape used in the stealth suite.
   railway:      { resources: { cpu: 8, memoryGB: 16 } },
+  // Render 8c-16g plan is 8 vCPU / 16 GiB.
+  render:       { plan: '8c-16g' },
   // Platinum sizeClass xl is 8 vCPU / 16 GiB. Without a create `timeout` a
   // sandbox has no lifetime, so no TTL backstop is needed.
   platinum:     { sizeClass: 'xl' },

@@ -138,6 +138,11 @@
       "RAILWAY_API_TOKEN",
       "RAILWAY_ENVIRONMENT_ID"
     ],
+    "render": [
+      "RENDER_API_KEY",
+      "RENDER_WORKSPACE_ID",
+      "RENDER_SANDBOX_GROUP_ID"
+    ],
     "runloop": [
       "RUNLOOP_API_KEY"
     ],

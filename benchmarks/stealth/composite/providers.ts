@@ -54,6 +54,7 @@ const SANDBOX_PROVIDERS = [
   'novita',
   // 'opencomputer', // parked — re-activate with the sandbox registry entry
   'railway',
+  'render',
   'run-cloud',
   'sandbox0',
   'sail',

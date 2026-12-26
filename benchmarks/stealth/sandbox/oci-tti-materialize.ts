@@ -43,6 +43,7 @@ import { mosaic } from '@computesdk/mosaic';
 import { novita } from '@computesdk/novita';
 import { runloop } from '@computesdk/runloop';
 import { luxor } from '@computesdk/tenki';
+import { Render } from '@renderinc/sdk';
 import { ConflictError, Template as SuperserveTemplate } from '@superserve/sdk';
 import { CorevelosClient, Templates, type TemplateBuildStatus } from 'corevelos';
 import { Template } from 'e2b';
@@ -336,6 +337,33 @@ const MATERIALIZERS: Record<string, () => Promise<{ ref: string; note?: string }
     } as any);
     if (!t?.id) throw new Error('maritime template create returned no id');
     return { ref: t.id };
+  },
+  async render() {
+    needEnv('RENDER_API_KEY', 'RENDER_WORKSPACE_ID');
+    const ownerId = process.env.RENDER_WORKSPACE_ID! as `tea-${string}`;
+    const sandboxes = new Render({ token: process.env.RENDER_API_KEY!, ownerId }).sandboxes;
+    let sandboxGroupId = process.env.RENDER_SANDBOX_GROUP_ID?.trim();
+    if (!sandboxGroupId) {
+      let cursor: string | undefined;
+      for (;;) {
+        const page = await sandboxes.listGroups({ ownerId, limit: 100, cursor });
+        const found = page.find((g) => g.sandboxGroup.isDefault);
+        if (found) {
+          sandboxGroupId = found.sandboxGroup.id;
+          break;
+        }
+        cursor = page[page.length - 1]?.cursor;
+        if (page.length < 100 || !cursor) break;
+      }
+      if (!sandboxGroupId) {
+        throw new Error('render workspace has no default sandbox group; set RENDER_SANDBOX_GROUP_ID');
+      }
+    }
+    const source = REFERENCE_IMAGE.includes('/') ? REFERENCE_IMAGE : `docker.io/library/${REFERENCE_IMAGE}`;
+    const imported = await sandboxes.images.import({ sandboxGroupId, name: ARTIFACT_NAME, source });
+    const ready = await sandboxes.images.waitUntilReady({ sandboxGroupId, imageId: imported.id });
+    if (!ready?.id) throw new Error('render image import returned no id');
+    return { ref: ready.id };
   },
   async gravixlayer() {
     needEnv('GRAVIXLAYER_API_KEY');

@@ -227,6 +227,9 @@ export const OCI_PARTICIPANTS: Record<string, OciParticipantSpec> = {
   // corevelos refuses raw image refs on create; template.create({ image })
   // builds a MicroVM template from the OCI ref and create takes templateId.
   corevelos: { mechanism: 'template', resolve: artifact('corevelos', (ref) => ({ templateId: ref })) },
+  // render imports an OCI image into a sandbox group via images.import() and
+  // boots the imported image ID with create({ image }).
+  render: { mechanism: 'template', resolve: artifact('render', (ref) => ({ image: ref })) },
 };
 
 /**

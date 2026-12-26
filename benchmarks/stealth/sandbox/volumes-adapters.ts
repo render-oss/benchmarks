@@ -172,6 +172,8 @@ const CREATE_MOUNT_PROVIDERS: Array<Pick<VolumeAdapter, 'provider' | 'storageCla
   // instabox is intentionally absent: it exposes no `volume` surface (no
   // create-time volume/disk option and no compute.volume), only a per-machine
   // /data disk, so the bench reports volumes_not_supported.
+  // render is intentionally absent: @computesdk/render does not expose
+  // compute.volume yet, so the bench reports volumes_not_supported.
   // maritime, lizard and getrollouts are absent for the same reason: no
   // `compute.volume` CRUD and no unified create-time mount.
   // bead is absent too: it passes a native E2B `volumeMounts` field straight

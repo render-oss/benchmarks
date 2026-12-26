@@ -108,6 +108,8 @@ export const LARGE_RESOURCE_OPTIONS: Record<string, Record<string, any>> = {
   digitalocean: { sizeClass: 'lg' },
   // InstaBox's smallest tier is 2 vCPU / 4 GiB, so market small is unsupported; xl is 8 vCPU / 16 GiB.
   instabox:     { ...PROVIDER_SIZE_OPTIONS.instabox.xlarge }, // 8 vCPU / 16 GiB
+  // Render 8c-16g plan is 8 vCPU / 16 GiB.
+  render:       { ...PROVIDER_SIZE_OPTIONS.render.xlarge },
   lumicage:     { ...PROVIDER_SIZE_OPTIONS.lumicage.xlarge }, // 8 vCPU / 16 GiB template
   tangle:       { cpu: 8, memory: 16384, timeout: 900_000 },
   // Boat sizes via fixed machine `type`; `large` is 8 vCPU / 16 GB (as in dax.bench.ts).

@@ -188,6 +188,9 @@ function soakParticipant(p: ProviderConfig): ProviderConfig {
   // Runtime pauses a sandbox after 60 s with no call, process output or open
   // connection, which freezes the writer between shifts; the soak's box never pauses.
   if (p.name === 'runtime') opts.idlePauseSeconds = 0;
+  // Render suspends a sandbox after 15 minutes with no active command or file
+  // transfer, which freezes the detached writer between daily shifts.
+  if (p.name === 'render') opts.idleTimeoutSeconds = 0;
   if (p.name === 'superserve') opts.templateId = 'csdk-node22-1cpu-256mb';
   // Shared Daytona options delete idle sandboxes after 15 minutes. The soak
   // writer is detached, so overnight gaps between shifts look idle.
